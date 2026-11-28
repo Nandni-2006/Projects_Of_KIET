@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio | BTech CSE AI & ML</title>
+
+    <style>
+        /* General page styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #b32f2f;
+            background-color: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Header and styled name */
+        header {
+            background-color: #ada6b1;
+            color: rgb(32, 28, 28);
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .contact {
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* Navigation bar */
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 0;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        /* Main sections */
+        section {
+            padding: 35px 8%;
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            color: #7600bc;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        /* About Me section */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #7600bc;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 250px;
+            line-height: 1.8;
+        }
+
+        .about-text h1 {
+            color: #7600bc;
+            font-size: 32px;
+        }
+
+        /* Skills section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .skill-card {
+            width: 150px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 8px #ddd;
+        }
+
+        .skill-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .skill-card h3 {
+            margin: 8px 0;
+            color: #7600bc;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        /* Projects section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 20px;
+            border-left: 5px solid #7600bc;
+            background-color: #f8f4fc;
+            border-radius: 8px;
+        }
+
+        .project-card h3 {
+            color: #7600bc;
+        }
+
+        .project-card p {
+            line-height: 1.6;
+        }
+
+        /* Recommendations */
+        .recommendations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .recommendation-card {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-style: italic;
+            line-height: 1.7;
+            background-color: white;
+        }
+
+        /* Recommendation form */
+        .recommendation-form {
+            max-width: 600px;
+            margin-top: 35px;
+        }
+
+        .recommendation-form h3 {
+            color: #7600bc;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #7600bc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #4b0078;
+        }
+
+        /* Home icon */
+        .home-icon {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #7600bc;
+            color: white;
+            text-decoration: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            box-shadow: 0 3px 10px #aaa;
+        }
+
+        .home-icon:hover {
+            background-color: #4b0078;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            background-color: #7600bc;
+            color: white;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        /* Mobile-friendly layout */
+        @media (max-width: 650px) {
+            header {
+                padding: 20px;
+                gap: 20px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            section {
+                padding: 25px 6%;
+            }
+
+            .about-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body id="home">
+
+    <!-- Header -->
+    <header>
+
+        <div>
+            <div class="logo">Nandni Yadav</div>
+            <div class="contact">BTech CSE | Artificial Intelligence & Machine Learning</div>
+        </div>
+
+        <!-- Navigation bar -->
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#recommendations">Recommendations</a>
+        </nav>
+
+    </header>
+
+    <!-- About Me -->
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <div class="about-container">
+
+            <img
+                class="profile-image"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400"
+                alt="Portfolio profile portrait">
+
+            <div class="about-text">
+
+                <h1>Hello, I'm Nandni Yadav! 👋</h1>
+
+                <p>
+                    I am a first-year BTech student pursuing Computer Science
+                    and Engineering with Artificial Intelligence and Machine
+                    Learning at KIET Deemed to be University, Ghaziabad.
+                    I am interested in programming, web development, and
+                    emerging technologies.
+                </p>
+
+                <p>
+                    I am learning C++, HTML, CSS, and JavaScript. My goal is
+                    to improve my technical skills, build useful projects,
+                    and become a successful technology professional.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+
+        <h2>Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <h3>HTML</h3>
+                <p>Learning to create webpage structures.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h3>CSS</h3>
+                <p>Learning to style attractive websites.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>Learning interactive web development.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h3>C++</h3>
+                <p>Practicing programming and problem-solving.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🔌</div>
+                <h3>Arduino / IoT</h3>
+                <p>Exploring sensors and smart systems.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+
+        <h2>Projects</h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <h3>1. Smart Classroom Energy Management</h3>
+                <p>
+                    An IoT-based project idea that uses sensors and
+                    a microcontroller to help manage classroom lighting
+                    and reduce unnecessary energy consumption.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>2. Personal Portfolio Website</h3>
+                <p>
+                    A responsive single-page website created using HTML
+                    and CSS to display personal information, skills,
+                    projects, and recommendations.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>3. Wi-Fi Enabled Walkie-Talkie</h3>
+                <p>
+                    An IoT communication project concept that explores
+                    wireless communication between devices using Wi-Fi
+                    and suitable hardware.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Recommendations -->
+    <section id="recommendations">
+
+        <h2>Recommendations</h2>
+
+        <div class="recommendations-container" id="recommendationList">
+
+            <div class="recommendation-card">
+                A curious learner who shows enthusiasm for programming
+                and new technologies.
+            </div>
+
+            <div class="recommendation-card">
+                Demonstrates a willingness to learn new concepts and
+                improve technical problem-solving skills.
+            </div>
+
+            <div class="recommendation-card">
+                Shows creativity and interest in developing practical
+                projects using web technologies and IoT.
+            </div>
+
+        </div>
+
+        <!-- Add a new recommendation -->
+        <div class="recommendation-form">
+
+            <h3>Write a Recommendation</h3>
+
+            <form id="recommendationForm">
+
+                <input
+                    type="text"
+                    id="recommendationName"
+                    placeholder="Your name (optional)">
+
+                <textarea
+                    id="recommendationText"
+                    placeholder="Write your recommendation here..."
+                    required></textarea>
+
+                <button type="submit">Submit Recommendation</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Home icon -->
+    <a href="#home" class="home-icon" aria-label="Go to home">⌂</a>
+
+    <!-- Footer -->
+    <footer>
+        <p>My Portfolio | Learning Today, Building Tomorrow 🚀</p>
+    </footer>
+
+    <script>
+
+        // Get the recommendation form
+        const form = document.getElementById("recommendationForm");
+
+        // Get the existing recommendation list
+        const recommendationList = document.getElementById("recommendationList");
+
+        // Run this code when the form is submitted
+        form.addEventListener("submit", function(event) {
+
+            // Stop the page from refreshing
+            event.preventDefault();
+
+            // Get the entered recommendation
+            const recommendationText =
+                document.getElementById("recommendationText").value.trim();
+
+            // Get the optional name
+            const recommendationName =
+                document.getElementById("recommendationName").value.trim();
+
+            // Check whether the recommendation is empty
+            if (recommendationText === "") {
+                alert("Please enter a recommendation.");
+                return;
+            }
+
+            // Create a new recommendation card
+            const newRecommendation = document.createElement("div");
+
+            // Apply the recommendation card styling
+            newRecommendation.className = "recommendation-card";
+
+            // Create safe text content
+            newRecommendation.textContent =
+                '"' + recommendationText + '"' +
+                (recommendationName ? " — " + recommendationName : "");
+
+            // Add the new card to the existing list
+            recommendationList.appendChild(newRecommendation);
+
+            // Show the confirmation popup
+            alert("Thank you! Your recommendation has been submitted.");
+
+            // Clear the form
+            form.reset();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
